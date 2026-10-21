@@ -1,10 +1,11 @@
-# Cloudflare Worker that calls the H3 Studio watchdog every 5 minutes and emails new
+# Cloudflare Worker that calls the H3 Studio and H3 VLM watchdogs every 5 minutes and emails new
 # incidents. GitHub Actions' schedule (../.github/workflows) stays as a fallback: it fires
 # only every few hours in practice, which is why this exists.
 #
 # Mail goes out through Cloudflare Email Routing on agentmailserver.com (send_email binding):
 # the destination has to be a verified address in that zone's Email Routing settings.
-# Secret (wrangler secret put): WATCHDOG_SECRET, matching Vercel's WATCHDOG_SECRET_CF.
+# Secrets (wrangler secret put): WATCHDOG_SECRET (= h3-studio Vercel WATCHDOG_SECRET_CF),
+# VLM_WATCHDOG_SECRET (= h3-vlm-studio Vercel WATCHDOG_SECRET_CF).
 name = "h3-watchdog"
 main = "src/index.js"
 compatibility_date = "2026-09-01"
@@ -18,6 +19,11 @@ WATCHDOG_URL = "https://h3-studio-eight.vercel.app/api/watchdog"
 ALERT_TO = "2414908773@qq.com"
 ALERT_FROM = "watchdog@agentmailserver.com"
 CONSOLE_URL = "https://console.runpod.io/serverless/user/endpoint/n30uxilrpybvau"
+SITE_URL = "https://h3-studio-eight.vercel.app"
+# H3 VLM (h3-vlm-studio: endpoints h3-vlm-omni + h3-vlm-vl). Secret: VLM_WATCHDOG_SECRET = Vercel WATCHDOG_SECRET_CF of h3-vlm-studio.
+VLM_WATCHDOG_URL = "https://h3-vlm-studio.vercel.app/api/watchdog"
+VLM_SITE_URL = "https://h3-vlm-studio.vercel.app"
+VLM_CONSOLE_URL = "https://console.runpod.io/serverless/user/endpoints"
 
 # Remembers when the last "watchdog unreachable" email went out, so an outage mails once
 # (then every 2 h) instead of every 5 minutes.

@@ -1,6 +1,6 @@
 # h3-watchdog
 
-Scheduled triggers for the H3 Studio billing watchdog (`/api/watchdog`).
+Scheduled triggers for the billing watchdogs (`/api/watchdog`) of **H3 Studio** (endpoint `h3-hf`) and **H3 VLM Studio** (endpoints `h3-vlm-omni`, `h3-vlm-vl`). The Cloudflare Worker checks both every 5 minutes, independently (one failing never skips the other); mail subjects name the system and endpoint.
 
 | Trigger | Interval | Alerts |
 |---|---|---|
@@ -14,7 +14,8 @@ Each incident is handed out once (the watchdog's `notifiedAt` cursor), to whiche
 ```bash
 cd cloudflare
 npx wrangler@3 deploy                                   # cron */5 * * * *
-npx wrangler@3 secret put WATCHDOG_SECRET               # = Vercel WATCHDOG_SECRET_CF
+npx wrangler@3 secret put WATCHDOG_SECRET               # = h3-studio Vercel WATCHDOG_SECRET_CF
+npx wrangler@3 secret put VLM_WATCHDOG_SECRET           # = h3-vlm-studio Vercel WATCHDOG_SECRET_CF
 npx wrangler@3 kv key put --binding STATE testMail 1    # next run sends a test mail
 npx wrangler@3 tail h3-watchdog                         # live logs
 ```
