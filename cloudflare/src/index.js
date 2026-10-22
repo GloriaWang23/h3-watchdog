@@ -4,8 +4,8 @@ import { EmailMessage } from 'cloudflare:email'
 // worker bills with no work) and email what it reports. A watchdog returns each alert-worthy
 // incident once (its notifiedAt cursor), so one incident is one email. Targets are checked
 // independently: one failing never skips the other.
-//  - H3 Studio  (h3-studio, endpoint h3-hf)              WATCHDOG_URL     / secret WATCHDOG_SECRET
-//  - H3 VLM     (h3-vlm-studio, h3-vlm-omni + h3-vlm-vl) VLM_WATCHDOG_URL / secret VLM_WATCHDOG_SECRET
+//  - H3 Studio (h3-hf, h3-vlm-omni, h3-vlm-vl)  WATCHDOG_URL / secret WATCHDOG_SECRET
+//  - optional second target                      VLM_WATCHDOG_URL / secret VLM_WATCHDOG_SECRET (unset since 2026-10-22)
 
 const KIND_ZH = {
   IDLE_BURN: '空转计费，已强制停止 worker',
